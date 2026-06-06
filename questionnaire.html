@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>שאלון התאמה – נשימת הלב</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .questionnaire-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .questionnaire-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .questionnaire-header h1 {
+            color: #00d4aa;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .questionnaire-header h2 {
+            color: #2d3748;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .questionnaire-header p {
+            color: #4a5568;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .privacy-note {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-right: 4px solid #00d4aa;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00d4aa;
+            box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .checkbox-item:hover {
+            background-color: #f7fafc;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #00d4aa;
+        }
+        
+        .checkbox-item label {
+            margin: 0;
+            font-weight: 500;
+            color: #4a5568;
+            cursor: pointer;
+        }
+        
+        .submit-section {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #00d4aa 0%, #00b894 100%);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 212, 170, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .closing-message {
+            text-align: center;
+            margin-top: 2rem;
+            color: #4a5568;
+            font-style: italic;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #00d4aa;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            transition: color 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: #00b894;
+        }
+        
+        @media (max-width: 768px) {
+            .questionnaire-container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .questionnaire-header h1 {
+                font-size: 2rem;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-placeholder">
+                        <img id="header-logo-image" src="uploads/logo-small.png" alt="נשימת הלב" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+                        <div class="logo-fallback-small">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                    </div>
+                    <h1>נשימת הלב</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">בית</a></li>
+                    <li><a href="process.html">על התהליך</a></li>
+                    <li><a href="about.html">עליי</a></li>
+                    <li><a href="faq.html">שאלות ותשובות</a></li>
+                    <li><a href="testimonials.html">המלצות</a></li>
+                    <li><a href="contact.html">צור קשר</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main style="padding: 2rem 0; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); min-height: calc(100vh - 80px);">
+        <div class="container">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-right"></i>
+                חזרה לדף הבית
+            </a>
+            
+            <div class="questionnaire-container">
+                <div class="questionnaire-header">
+                    <h1 id="questionnaire-title">שאלון התאמה</h1>
+                    <h2 id="questionnaire-subtitle">הזמן שלך לחזור לעצמך</h2>
+                    <p id="questionnaire-intro">רוצה לבדוק אם התהליך הזה מתאים בדיוק לך?</p>
+                    <p id="questionnaire-description">מלא את השאלון בעדינות, ואחזור אליך לשיחת היכרות קצרה, ללא התחייבות.</p>
+                    
+                    <div class="privacy-note" id="privacy-note">
+                        <p><strong>אין כאן נכון או לא נכון</strong> – רק מרחב לשים לב איפה אתה עכשיו, ואיך אני יכול לעזור לך באמת.</p>
+                        <p>התשובות נשמרות באופן פרטי ומכובד, ורק אני רואה אותן.</p>
+                    </div>
+                </div>
+
+                <form id="questionnaireForm">
+                    <div id="dynamicQuestionsContainer">
+                        <!-- Questions will be loaded here dynamically -->
+                    </div>
+
+                    <div class="submit-section">
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <span>שלח שאלון</span>
+                            <div class="loading-spinner" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </button>
+                        
+                        <div class="closing-message" id="closing-message">
+                            <p id="closing-thanks">תודה ששיתפת.</p>
+                            <p id="closing-encouragement">כל מילה שקראת וכתבת כאן – מקרבת אותך לעצמך.</p>
+                            <p id="closing-followup">אחזור אליך בהקדם לשיחה קצרה.</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Social Media Section -->
+    <section class="social-media">
+        <div class="container">
+            <h2>עקבו אחרינו ברשתות החברתיות</h2>
+            <div class="social-links">
+                <a href="#" class="social-link facebook" target="_blank" rel="noopener">
+                    <i class="fab fa-facebook"></i>
+                    <span>פייסבוק</span>
+                </a>
+                <a href="#" class="social-link instagram" target="_blank" rel="noopener">
+                    <i class="fab fa-instagram"></i>
+                    <span>אינסטגרם</span>
+                </a>
+                <a href="#" class="social-link youtube" target="_blank" rel="noopener">
+                    <i class="fab fa-youtube"></i>
+                    <span>יוטיוב</span>
+                </a>
+                <a href="#" class="social-link whatsapp" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>וואטסאפ</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>נשימת הלב</h3>
+                    <p>הזמן שלך לחזור לעצמך</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">בית</a>
+                    <a href="process.html">על התהליך</a>
+                    <a href="about.html">עליי</a>
+                    <a href="faq.html">שאלות ותשובות</a>
+                    <a href="testimonials.html">המלצות</a>
+                    <a href="contact.html">צור קשר</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 נשימת הלב. כל הזכויות שמורות.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Questionnaire form handling
+        document.getElementById('questionnaireForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            console.log('Form submission started');
+            
+            // Check if form is valid
+            if (!this.checkValidity()) {
+                console.log('Form validation failed');
+                this.reportValidity();
+                return;
+            }
+            
+            console.log('Form validation passed');
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const buttonText = submitBtn.querySelector('span');
+            const loadingSpinner = submitBtn.querySelector('.loading-spinner');
+            
+            // Show loading state
+            buttonText.style.display = 'none';
+            loadingSpinner.style.display = 'inline-block';
+            submitBtn.disabled = true;
+            
+            try {
+                // Collect form data
+                const formData = new FormData(this);
+                console.log('Form data collected:', Object.fromEntries(formData));
+                
+                const questionnaireData = {
+                    name: formData.get('name'),
+                    phone: formData.get('phone'),
+                    email: formData.get('email'),
+                    feelings: Array.from(formData.getAll('feelings')),
+                    feelings_other: formData.get('feelings_other'),
+                    pastExperiences: formData.get('pastExperiences'),
+                    emotionsSpace: formData.get('emotionsSpace'),
+                    previousTherapy: formData.get('previousTherapy'),
+                    currentNeeds: formData.get('currentNeeds'),
+                    desiredOutcome: formData.get('desiredOutcome'),
+                    availability: formData.get('availability'),
+                    submittedAt: new Date().toISOString()
+                };
+                
+                console.log('Questionnaire data prepared:', questionnaireData);
+                
+                // Try to save to server first
+                try {
+                    const response = await fetch('/api/questionnaire-submissions', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(questionnaireData)
+                    });
+                    
+                    if (response.ok) {
+                        console.log('Questionnaire saved to server successfully');
+                    } else {
+                        throw new Error('Server save failed');
+                    }
+                } catch (error) {
+                    console.warn('Server not available, saving to localStorage:', error);
+                    // Fallback to localStorage
+                    const existingSubmissions = JSON.parse(localStorage.getItem('questionnaire_submissions') || '[]');
+                    existingSubmissions.push(questionnaireData);
+                    localStorage.setItem('questionnaire_submissions', JSON.stringify(existingSubmissions));
+                }
+                
+                // Show success message
+                console.log('Questionnaire submitted successfully');
+                showNotification('השאלון נשלח בהצלחה! אחזור אליך בהקדם לשיחה קצרה.', 'success');
+                
+                // Reset form
+                this.reset();
+                
+                // Redirect to home page after 2 seconds
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+                
+            } catch (error) {
+                console.error('Questionnaire submission error:', error);
+                console.error('Error details:', error.message, error.stack);
+                showNotification('שגיאה בשליחת השאלון. אנא נסה שוב.', 'error');
+            } finally {
+                // Reset button state
+                buttonText.style.display = 'inline';
+                loadingSpinner.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // Mobile navigation toggle
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            this.classList.toggle('active');
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+        
+        // Force refresh logos on page load to prevent caching issues
+        document.addEventListener('DOMContentLoaded', function() {
+            const headerLogoImage = document.getElementById('header-logo-image');
+            
+            if (headerLogoImage) {
+                // Add timestamp to prevent caching
+                headerLogoImage.src = 'uploads/logo-small.png?t=' + Date.now();
+            }
+            
+                    // Load dynamic questionnaire content
+        loadQuestionnaireContent();
+        loadDynamicQuestions();
+        });
+        
+        // Load and apply dynamic questionnaire content
+        function loadQuestionnaireContent() {
+            const questionnaireData = JSON.parse(localStorage.getItem('questionnaire_content') || '{}');
+            
+            if (Object.keys(questionnaireData).length > 0) {
+                applyQuestionnaireContent(questionnaireData);
+                console.log('Questionnaire content loaded from localStorage:', questionnaireData);
+            } else {
+                // Set default questionnaire content if none is saved
+                const defaultQuestionnaire = {
+                    title: 'שאלון התאמה',
+                    subtitle: 'הזמן שלך לחזור לעצמך',
+                    intro: 'רוצה לבדוק אם התהליך הזה מתאים בדיוק לך?',
+                    description: 'מלא את השאלון בעדינות, ואחזור אליך לשיחת היכרות קצרה, ללא התחייבות.',
+                    privacyNote: '<p><strong>אין כאן נכון או לא נכון</strong> – רק מרחב לשים לב איפה אתה עכשיו, ואיך אני יכול לעזור לך באמת.</p><p>התשובות נשמרות באופן פרטי ומכובד, ורק אני רואה אותן.</p>',
+                    questions: {
+                        nameLabel: 'שם מלא',
+                        phoneLabel: 'טלפון / וואטסאפ',
+                        emailLabel: 'אימייל (אם יש)',
+                        feelingsLabel: 'איך אתה מרגיש בתקופה האחרונה? (סמן כל מה שרלוונטי)',
+                        feelingsOptions: [
+                            'עומס רגשי',
+                            'קושי לנשום עמוק',
+                            'חרדות / פחדים',
+                            'תחושת תקיעות או בלבול',
+                            'עצב / כעס / רגשות לא מוסברים',
+                            'קושי להרגיש שמחה / חיבור לעצמי'
+                        ],
+                        pastExperiencesLabel: 'האם חווית טראומות, משברים או אתגרים משמעותיים בעבר? (אפשר לפרט)',
+                        emotionsSpaceLabel: 'האם אתה מרגיש שהרגש שלך מקבל מספיק מקום ביומיום?',
+                        previousTherapyLabel: 'האם התנסית בעבר בטיפול רגשי / נשימה / NLP / גוף-נפש?',
+                        currentNeedsLabel: 'מה אתה מרגיש שאתה צריך כרגע?',
+                        desiredOutcomeLabel: 'מה היית רוצה שיקרה בעקבות תהליך כזה?',
+                        availabilityLabel: 'מתי אתה פנוי לשיחת היכרות קצרה (15 דק\', טלפונית / זום)?'
+                    },
+                    closing: {
+                        thanks: 'תודה ששיתפת.',
+                        encouragement: 'כל מילה שקראת וכתבת כאן – מקרבת אותך לעצמך.',
+                        followup: 'אחזור אליך בהקדם לשיחה קצרה.'
+                    }
+                };
+                applyQuestionnaireContent(defaultQuestionnaire);
+                console.log('Default questionnaire content applied');
+            }
+        }
+        
+        // Apply questionnaire content to the page
+        function applyQuestionnaireContent(data) {
+            // Update header content
+            if (data.title) document.getElementById('questionnaire-title').textContent = data.title;
+            if (data.subtitle) document.getElementById('questionnaire-subtitle').textContent = data.subtitle;
+            if (data.intro) document.getElementById('questionnaire-intro').textContent = data.intro;
+            if (data.description) document.getElementById('questionnaire-description').textContent = data.description;
+            if (data.privacyNote) document.getElementById('privacy-note').innerHTML = data.privacyNote;
+            
+            // Update closing messages
+            if (data.closing) {
+                if (data.closing.thanks) document.getElementById('closing-thanks').textContent = data.closing.thanks;
+                if (data.closing.encouragement) document.getElementById('closing-encouragement').textContent = data.closing.encouragement;
+                if (data.closing.followup) document.getElementById('closing-followup').textContent = data.closing.followup;
+            }
+        }
+        
+        // Listen for admin content updates
+        window.addEventListener('message', function(event) {
+            if (event.data.type === 'UPDATE_QUESTIONNAIRE') {
+                applyQuestionnaireContent(event.data.content);
+                console.log('Questionnaire content updated from admin');
+            }
+        });
+        
+        // Listen for localStorage changes
+        window.addEventListener('storage', function(event) {
+            if (event.key === 'questionnaire_content') {
+                const questionnaireData = JSON.parse(event.newValue || '{}');
+                applyQuestionnaireContent(questionnaireData);
+                console.log('Questionnaire content updated from localStorage');
+            }
+            if (event.key === 'questionnaire_questions') {
+                loadDynamicQuestions();
+                console.log('Questions updated from localStorage');
+            }
+        });
+        
+        // Load and render dynamic questions
+        function loadDynamicQuestions() {
+            console.log('Loading dynamic questions...');
+            const questions = JSON.parse(localStorage.getItem('questionnaire_questions') || '[]');
+            const container = document.getElementById('dynamicQuestionsContainer');
+            
+            console.log('Found questions:', questions);
+            console.log('Container:', container);
+            
+            if (questions.length === 0) {
+                console.log('No questions found, loading defaults...');
+                // Load default questions if none exist
+                const defaultQuestions = [
+                    {
+                        id: 'name',
+                        type: 'text',
+                        label: 'שם מלא',
+                        required: true,
+                        placeholder: 'הכנס את שמך המלא'
+                    },
+                    {
+                        id: 'phone',
+                        type: 'tel',
+                        label: 'טלפון / וואטסאפ',
+                        required: true,
+                        placeholder: 'הכנס מספר טלפון'
+                    },
+                    {
+                        id: 'email',
+                        type: 'email',
+                        label: 'אימייל (אם יש)',
+                        required: false,
+                        placeholder: 'הכנס כתובת אימייל'
+                    },
+                    {
+                        id: 'feelings',
+                        type: 'checkbox',
+                        label: 'איך אתה מרגיש בתקופה האחרונה? (סמן כל מה שרלוונטי)',
+                        required: false,
+                        options: [
+                            'עומס רגשי',
+                            'קושי לנשום עמוק',
+                            'חרדות / פחדים',
+                            'תחושת תקיעות או בלבול',
+                            'עצב / כעס / רגשות לא מוסברים',
+                            'קושי להרגיש שמחה / חיבור לעצמי'
+                        ]
+                    },
+                    {
+                        id: 'pastExperiences',
+                        type: 'textarea',
+                        label: 'האם חווית טראומות, משברים או אתגרים משמעותיים בעבר? (אפשר לפרט)',
+                        required: false,
+                        placeholder: 'ספר על חוויות עבר משמעותיות...'
+                    },
+                    {
+                        id: 'emotionsSpace',
+                        type: 'textarea',
+                        label: 'האם אתה מרגיש שהרגש שלך מקבל מספיק מקום ביומיום?',
+                        required: false,
+                        placeholder: 'ספר על מקום הרגשות בחייך...'
+                    },
+                    {
+                        id: 'previousTherapy',
+                        type: 'textarea',
+                        label: 'האם התנסית בעבר בטיפול רגשי / נשימה / NLP / גוף-נפש?',
+                        required: false,
+                        placeholder: 'ספר על טיפולים קודמים...'
+                    },
+                    {
+                        id: 'currentNeeds',
+                        type: 'textarea',
+                        label: 'מה אתה מרגיש שאתה צריך כרגע?',
+                        required: false,
+                        placeholder: 'ספר על הצרכים הנוכחיים שלך...'
+                    },
+                    {
+                        id: 'desiredOutcome',
+                        type: 'textarea',
+                        label: 'מה היית רוצה שיקרה בעקבות תהליך כזה?',
+                        required: false,
+                        placeholder: 'ספר על התוצאות הרצויות...'
+                    },
+                    {
+                        id: 'availability',
+                        type: 'textarea',
+                        label: 'מתי אתה פנוי לשיחת היכרות קצרה (15 דק\', טלפונית / זום)?',
+                        required: false,
+                        placeholder: 'ציין זמנים פנויים...'
+                    }
+                ];
+                
+                localStorage.setItem('questionnaire_questions', JSON.stringify(defaultQuestions));
+                renderQuestions(defaultQuestions);
+            } else {
+                renderQuestions(questions);
+            }
+        }
+        
+        function renderQuestions(questions) {
+            console.log('Rendering questions:', questions);
+            const container = document.getElementById('dynamicQuestionsContainer');
+            console.log('Container for rendering:', container);
+            
+            if (!container) {
+                console.error('Container not found!');
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                console.log('Creating question:', question);
+                const questionDiv = createQuestionElement(question, index);
+                container.appendChild(questionDiv);
+            });
+            
+            console.log('Questions rendered successfully');
+        }
+        
+        function createQuestionElement(question, index) {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'form-group';
+            
+            const label = document.createElement('label');
+            label.setAttribute('for', question.id);
+            label.textContent = question.label;
+            if (question.required) {
+                label.innerHTML += ' <span style="color: red;">*</span>';
+            }
+            
+            questionDiv.appendChild(label);
+            
+            switch (question.type) {
+                case 'text':
+                case 'email':
+                case 'tel':
+                    const input = document.createElement('input');
+                    input.type = question.type;
+                    input.id = question.id;
+                    input.name = question.id;
+                    input.placeholder = question.placeholder || '';
+                    if (question.required) input.required = true;
+                    questionDiv.appendChild(input);
+                    break;
+                    
+                case 'textarea':
+                    const textarea = document.createElement('textarea');
+                    textarea.id = question.id;
+                    textarea.name = question.id;
+                    textarea.rows = 3;
+                    textarea.placeholder = question.placeholder || '';
+                    if (question.required) textarea.required = true;
+                    questionDiv.appendChild(textarea);
+                    break;
+                    
+                case 'checkbox':
+                    const checkboxGroup = document.createElement('div');
+                    checkboxGroup.className = 'checkbox-group';
+                    
+                    if (question.options && question.options.length > 0) {
+                        question.options.forEach((option, optionIndex) => {
+                            const checkboxItem = document.createElement('div');
+                            checkboxItem.className = 'checkbox-item';
+                            
+                            const checkbox = document.createElement('input');
+                            checkbox.type = 'checkbox';
+                            checkbox.id = `${question.id}_${optionIndex}`;
+                            checkbox.name = question.id;
+                            checkbox.value = option;
+                            
+                            const optionLabel = document.createElement('label');
+                            optionLabel.setAttribute('for', `${question.id}_${optionIndex}`);
+                            optionLabel.textContent = option;
+                            
+                            checkboxItem.appendChild(checkbox);
+                            checkboxItem.appendChild(optionLabel);
+                            checkboxGroup.appendChild(checkboxItem);
+                        });
+                    }
+                    
+                    const otherInput = document.createElement('input');
+                    otherInput.type = 'text';
+                    otherInput.name = `${question.id}_other`;
+                    otherInput.placeholder = 'אחר (אם יש)';
+                    otherInput.style.cssText = 'margin-top: 10px;';
+                    
+                    questionDiv.appendChild(checkboxGroup);
+                    questionDiv.appendChild(otherInput);
+                    break;
+                    
+                case 'radio':
+                    const radioGroup = document.createElement('div');
+                    radioGroup.className = 'checkbox-group';
+                    
+                    if (question.options && question.options.length > 0) {
+                        question.options.forEach((option, optionIndex) => {
+                            const radioItem = document.createElement('div');
+                            radioItem.className = 'checkbox-item';
+                            
+                            const radio = document.createElement('input');
+                            radio.type = 'radio';
+                            radio.id = `${question.id}_${optionIndex}`;
+                            radio.name = question.id;
+                            radio.value = option;
+                            if (question.required) radio.required = true;
+                            
+                            const optionLabel = document.createElement('label');
+                            optionLabel.setAttribute('for', `${question.id}_${optionIndex}`);
+                            optionLabel.textContent = option;
+                            
+                            radioItem.appendChild(radio);
+                            radioItem.appendChild(optionLabel);
+                            radioGroup.appendChild(radioItem);
+                        });
+                    }
+                    
+                    questionDiv.appendChild(radioGroup);
+                    break;
+            }
+            
+            return questionDiv;
+        }
+        
+        // Ensure questions are loaded
+        window.addEventListener('load', function() {
+            console.log('Page loaded, ensuring questions are loaded...');
+            setTimeout(() => {
+                const questions = JSON.parse(localStorage.getItem('questionnaire_questions') || '[]');
+                if (questions.length === 0) {
+                    console.log('No questions found, loading defaults...');
+                    loadDynamicQuestions();
+                } else {
+                    console.log('Questions found, rendering...');
+                    renderQuestions(questions);
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html> 

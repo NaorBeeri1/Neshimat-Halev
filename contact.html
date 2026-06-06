@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>צור קשר - נשימת הלב</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-placeholder">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h1>נשימת הלב</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">בית</a></li>
+                    <li><a href="process.html">על התהליך</a></li>
+                    <li><a href="about.html">עליי</a></li>
+                    <li><a href="faq.html">שאלות ותשובות</a></li>
+                    <li><a href="testimonials.html">המלצות</a></li>
+                    <li><a href="contact.html" class="active">צור קשר</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contact Section -->
+    <section class="contact" style="padding-top: 120px;">
+        <div class="container">
+            <h1>צור קשר</h1>
+            
+            <div class="contact-intro" style="text-align: center; margin-bottom: 3rem;">
+                <h2>מוכנים להתחיל את המסע חזרה לעצמכם?</h2>
+                <p style="font-size: 1.2rem; color: #4a5568;">צרו איתי קשר לשיחה ראשונית ללא עלות</p>
+            </div>
+
+            <div class="contact-methods" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
+                <!-- WhatsApp -->
+                <div class="contact-method" style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); text-align: center;">
+                    <i class="fab fa-whatsapp" style="font-size: 3rem; color: #25D366; margin-bottom: 1rem;"></i>
+                    <h3>ווטסאפ</h3>
+                    <p>הדרך המהירה ביותר ליצור קשר</p>
+                    <a href="https://wa.me/972501234567?text=שלום! אני מעוניין/ת לשמוע על התהליך" class="btn btn-primary" style="margin-top: 1rem;">
+                        <i class="fab fa-whatsapp"></i>
+                        שלח הודעה בווטסאפ
+                    </a>
+                </div>
+
+                <!-- Phone -->
+                <div class="contact-method" style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); text-align: center;">
+                    <i class="fas fa-phone" style="font-size: 3rem; color: #00d4aa; margin-bottom: 1rem;"></i>
+                    <h3>טלפון</h3>
+                    <p>לשיחה אישית ופרטית</p>
+                    <a href="tel:+972501234567" class="btn btn-secondary" style="margin-top: 1rem;">
+                        <i class="fas fa-phone"></i>
+                        050-123-4567
+                    </a>
+                </div>
+
+                <!-- Email -->
+                <div class="contact-method" style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); text-align: center;">
+                    <i class="fas fa-envelope" style="font-size: 3rem; color: #00d4aa; margin-bottom: 1rem;"></i>
+                    <h3>אימייל</h3>
+                    <p>לשאלות מפורטות ומידע נוסף</p>
+                    <a href="mailto:info@neshimatlev.com" class="btn btn-secondary" style="margin-top: 1rem;">
+                        <i class="fas fa-envelope"></i>
+                        info@neshimatlev.com
+                    </a>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form-section" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 3rem; border-radius: 20px; margin-bottom: 3rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">או השאירו פרטים ואחזור אליכם</h2>
+                <form class="contact-form" style="max-width: 600px; margin: 0 auto;">
+                    <div class="form-group">
+                        <label for="name">שם מלא *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">טלפון *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">אימייל</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">הודעה</label>
+                        <textarea id="message" name="message" rows="4" placeholder="ספרו לי קצת על עצמכם ומה אתם מחפשים..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i>
+                        שלח הודעה
+                    </button>
+                </form>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="contact-info" style="text-align: center; background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);">
+                <h3>שעות פעילות</h3>
+                <p>ראשון - חמישי: 9:00 - 20:00</p>
+                <p>שישי: 9:00 - 14:00</p>
+                <p>שבת: סגור</p>
+                
+                <div style="margin-top: 2rem;">
+                    <h3>מיקום</h3>
+                    <p>תל אביב והסביבה</p>
+                    <p>גם מפגשים אונליין זמינים</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="social-media">
+        <div class="container">
+            <h2>עקבו אחרינו ברשתות החברתיות</h2>
+            <div class="social-links">
+                <a href="#" class="social-link facebook" target="_blank" rel="noopener">
+                    <i class="fab fa-facebook"></i>
+                    <span>פייסבוק</span>
+                </a>
+                <a href="#" class="social-link instagram" target="_blank" rel="noopener">
+                    <i class="fab fa-instagram"></i>
+                    <span>אינסטגרם</span>
+                </a>
+                <a href="#" class="social-link youtube" target="_blank" rel="noopener">
+                    <i class="fab fa-youtube"></i>
+                    <span>יוטיוב</span>
+                </a>
+                <a href="#" class="social-link whatsapp" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>וואטסאפ</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>נשימת הלב</h3>
+                    <p>הזמן שלך לחזור לעצמך</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">בית</a>
+                    <a href="process.html">על התהליך</a>
+                    <a href="about.html">עליי</a>
+                    <a href="faq.html">שאלות ותשובות</a>
+                    <a href="testimonials.html">המלצות</a>
+                    <a href="contact.html">צור קשר</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 נשימת הלב. כל הזכויות שמורות.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 

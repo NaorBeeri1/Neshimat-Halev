@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Social Media Links</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            direction: rtl;
+            background: #f8fafc;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        h1 {
+            color: #2d3748;
+            margin-bottom: 2rem;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        .social-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #4a5568;
+            transition: all 0.3s ease;
+            padding: 1rem;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            min-width: 120px;
+            cursor: pointer;
+        }
+        .social-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            color: #00d4aa;
+        }
+        .social-link i {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .social-link:hover i {
+            transform: scale(1.1);
+        }
+        .social-link.facebook:hover i {
+            color: #1877f2;
+        }
+        .social-link.instagram:hover i {
+            color: #e4405f;
+        }
+        .social-link.youtube:hover i {
+            color: #ff0000;
+        }
+        .social-link.whatsapp:hover i {
+            color: #25d366;
+        }
+        .social-link span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .social-link:hover span {
+            color: #00d4aa;
+        }
+        .test-info {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .click-log {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            text-align: left;
+            font-family: monospace;
+            font-size: 14px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>בדיקת קישורי רשתות חברתיות</h1>
+        
+        <div class="test-info">
+            <h3>קישורים לבדיקה:</h3>
+            <p>לחץ על כל כפתור כדי לבדוק אם הוא עובד</p>
+        </div>
+        
+        <div class="social-links">
+            <a href="https://www.facebook.com/moti.belzer.7" class="social-link facebook" target="_blank" rel="noopener" onclick="logClick('Facebook', this.href)">
+                <i class="fab fa-facebook"></i>
+                <span>פייסבוק</span>
+            </a>
+            <a href="https://www.instagram.com/moti.belzer.rebirthing?igsh=YTAxNjg0MXFhcWU2&utm_source=qr" class="social-link instagram" target="_blank" rel="noopener" onclick="logClick('Instagram', this.href)">
+                <i class="fab fa-instagram"></i>
+                <span>אינסטגרם</span>
+            </a>
+            <a href="https://www.youtube.com/@moti.belzer.rebirthing" class="social-link youtube" target="_blank" rel="noopener" onclick="logClick('YouTube', this.href)">
+                <i class="fab fa-youtube"></i>
+                <span>יוטיוב</span>
+            </a>
+            <a href="http://wa.me/972509100688" class="social-link whatsapp" target="_blank" rel="noopener" onclick="logClick('WhatsApp', this.href)">
+                <i class="fab fa-whatsapp"></i>
+                <span>וואטסאפ</span>
+            </a>
+        </div>
+        
+        <div class="test-info">
+            <h3>יומן לחיצות:</h3>
+            <div id="click-log" class="click-log">
+                <div>לחץ על כפתור כדי לראות את הפעילות...</div>
+            </div>
+        </div>
+        
+        <div class="test-info">
+            <h3>מידע טכני:</h3>
+            <p><strong>User Agent:</strong> <span id="user-agent"></span></p>
+            <p><strong>Browser:</strong> <span id="browser-info"></span></p>
+            <p><strong>JavaScript Enabled:</strong> <span id="js-status"></span></p>
+        </div>
+    </div>
+
+    <script>
+        function logClick(platform, url) {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = `[${timestamp}] ${platform} clicked - URL: ${url}`;
+            
+            const clickLog = document.getElementById('click-log');
+            const newEntry = document.createElement('div');
+            newEntry.textContent = logEntry;
+            clickLog.appendChild(newEntry);
+            
+            // Scroll to bottom
+            clickLog.scrollTop = clickLog.scrollHeight;
+            
+            console.log(`Social media link clicked: ${platform} -> ${url}`);
+        }
+        
+        // Add click event listeners to all social links
+        document.querySelectorAll('.social-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                console.log('Link clicked via event listener:', this.href);
+            });
+            
+            link.addEventListener('mouseenter', function() {
+                console.log('Mouse entered:', this.href);
+            });
+        });
+        
+        // Display technical information
+        document.getElementById('user-agent').textContent = navigator.userAgent;
+        document.getElementById('js-status').textContent = 'Yes';
+        
+        // Detect browser
+        const userAgent = navigator.userAgent;
+        let browser = 'Unknown';
+        if (userAgent.includes('Safari') && !userAgent.includes('Chrome')) {
+            browser = 'Safari';
+        } else if (userAgent.includes('Chrome')) {
+            browser = 'Chrome';
+        } else if (userAgent.includes('Firefox')) {
+            browser = 'Firefox';
+        } else if (userAgent.includes('Edge')) {
+            browser = 'Edge';
+        }
+        document.getElementById('browser-info').textContent = browser;
+        
+        // Test if links are accessible
+        document.querySelectorAll('.social-link').forEach((link, index) => {
+            setTimeout(() => {
+                console.log(`Link ${index + 1}:`, {
+                    href: link.href,
+                    visible: link.offsetParent !== null,
+                    clickable: link.style.pointerEvents !== 'none',
+                    zIndex: window.getComputedStyle(link).zIndex
+                });
+            }, index * 100);
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - נשימת הלב</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #00d4aa;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 1rem;
+        }
+        
+        .registrations-table {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .table-header {
+            background: #f7fafc;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .table-header h3 {
+            margin: 0;
+            color: #2d3748;
+        }
+        
+        .export-btn {
+            background: #48bb78;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .export-btn:hover {
+            background: #38a169;
+            transform: translateY(-1px);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        th {
+            background: #f7fafc;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        tr:hover {
+            background: #f7fafc;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background: #fef5e7;
+            color: #d69e2e;
+        }
+        
+        .status-confirmed {
+            background: #f0fff4;
+            color: #38a169;
+        }
+        
+        .status-cancelled {
+            background: #fed7d7;
+            color: #c53030;
+        }
+        
+        .action-btn {
+            padding: 0.25rem 0.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-left: 0.25rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-confirm {
+            background: #48bb78;
+            color: white;
+        }
+        
+        .btn-cancel {
+            background: #e53e3e;
+            color: white;
+        }
+        
+        .btn-edit {
+            background: #4299e1;
+            color: white;
+        }
+        
+        .no-registrations {
+            text-align: center;
+            padding: 3rem;
+            color: #718096;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: #718096;
+        }
+        
+        .loading i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="admin-header-content">
+                <h1><i class="fas fa-chart-bar"></i> Admin Dashboard - נשימת הלב</h1>
+                <div class="admin-controls">
+                    <a href="admin.html" class="btn btn-secondary">
+                        <i class="fas fa-edit"></i> עריכת תוכן
+                    </a>
+                    <button id="logoutBtn" class="btn btn-danger">
+                        <i class="fas fa-sign-out-alt"></i> התנתק
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="dashboard-container">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalRegistrations">0</div>
+                    <div class="stat-label">סה"כ הרשמות</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pendingRegistrations">0</div>
+                    <div class="stat-label">ממתינות לאישור</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="confirmedRegistrations">0</div>
+                    <div class="stat-label">מאושרות</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="cancelledRegistrations">0</div>
+                    <div class="stat-label">בוטלו</div>
+                </div>
+            </div>
+
+            <!-- Registrations Table -->
+            <div class="registrations-table">
+                <div class="table-header">
+                    <h3><i class="fas fa-users"></i> רשימת הרשמות</h3>
+                    <button class="export-btn" id="exportBtn">
+                        <i class="fas fa-download"></i> ייצא לאקסל
+                    </button>
+                </div>
+                <div class="table-container">
+                    <div id="registrationsContent">
+                        <div class="loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>טוען הרשמות...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!localStorage.getItem('admin_session')) {
+                window.location.href = 'admin-login.html';
+                return;
+            }
+            
+            // Load registrations
+            loadRegistrations();
+            
+            // Export functionality
+            document.getElementById('exportBtn').addEventListener('click', exportToExcel);
+            
+            // Logout functionality
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                if (confirm('האם אתה בטוח שברצונך להתנתק?')) {
+                    localStorage.removeItem('admin_session');
+                    localStorage.removeItem('admin_token');
+                    localStorage.removeItem('admin_username');
+                    window.location.href = 'admin-login.html';
+                }
+            });
+        });
+
+        async function loadRegistrations() {
+            try {
+                const token = localStorage.getItem('admin_token');
+                if (!token) {
+                    throw new Error('No authentication token');
+                }
+                
+                const response = await fetch('/api/registrations', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to load registrations');
+                }
+                
+                const registrations = await response.json();
+                displayRegistrations(registrations);
+                updateStats(registrations);
+                
+            } catch (error) {
+                console.error('Load registrations error:', error);
+                document.getElementById('registrationsContent').innerHTML = `
+                    <div class="no-registrations">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>שגיאה בטעינת ההרשמות</p>
+                    </div>
+                `;
+            }
+        }
+
+        function displayRegistrations(registrations) {
+            const container = document.getElementById('registrationsContent');
+            
+            if (registrations.length === 0) {
+                container.innerHTML = `
+                    <div class="no-registrations">
+                        <i class="fas fa-users"></i>
+                        <p>אין הרשמות עדיין</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const table = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>שם מלא</th>
+                            <th>טלפון</th>
+                            <th>אימייל</th>
+                            <th>תאריך הרשמה</th>
+                            <th>סטטוס</th>
+                            <th>פעולות</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${registrations.map(reg => `
+                            <tr>
+                                <td>${reg.fullName}</td>
+                                <td>${reg.phone}</td>
+                                <td>${reg.email}</td>
+                                <td>${new Date(reg.submittedAt).toLocaleDateString('he-IL')}</td>
+                                <td>
+                                    <span class="status-badge status-${reg.status}">
+                                        ${getStatusText(reg.status)}
+                                    </span>
+                                </td>
+                                <td>
+                                    ${reg.status === 'pending' ? `
+                                        <button class="action-btn btn-confirm" onclick="updateStatus('${reg.id}', 'confirmed')">
+                                            אישור
+                                        </button>
+                                        <button class="action-btn btn-cancel" onclick="updateStatus('${reg.id}', 'cancelled')">
+                                            ביטול
+                                        </button>
+                                    ` : `
+                                        <button class="action-btn btn-edit" onclick="updateStatus('${reg.id}', 'pending')">
+                                            שנה
+                                        </button>
+                                    `}
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+            
+            container.innerHTML = table;
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'pending': 'ממתין',
+                'confirmed': 'מאושר',
+                'cancelled': 'בוטל'
+            };
+            return statusMap[status] || status;
+        }
+
+        function updateStats(registrations) {
+            const total = registrations.length;
+            const pending = registrations.filter(r => r.status === 'pending').length;
+            const confirmed = registrations.filter(r => r.status === 'confirmed').length;
+            const cancelled = registrations.filter(r => r.status === 'cancelled').length;
+            
+            document.getElementById('totalRegistrations').textContent = total;
+            document.getElementById('pendingRegistrations').textContent = pending;
+            document.getElementById('confirmedRegistrations').textContent = confirmed;
+            document.getElementById('cancelledRegistrations').textContent = cancelled;
+        }
+
+        async function updateStatus(registrationId, newStatus) {
+            try {
+                const token = localStorage.getItem('admin_token');
+                if (!token) {
+                    throw new Error('No authentication token');
+                }
+                
+                const response = await fetch(`/api/registrations/${registrationId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to update status');
+                }
+                
+                // Reload registrations
+                loadRegistrations();
+                
+            } catch (error) {
+                console.error('Update status error:', error);
+                alert('שגיאה בעדכון הסטטוס');
+            }
+        }
+
+        function exportToExcel() {
+            // Simple CSV export (in a real app, you'd use a proper Excel library)
+            const token = localStorage.getItem('admin_token');
+            if (!token) {
+                alert('אין הרשאה לייצוא');
+                return;
+            }
+            
+            fetch('/api/registrations', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            })
+            .then(response => response.json())
+            .then(registrations => {
+                const csvContent = generateCSV(registrations);
+                downloadCSV(csvContent, 'registrations.csv');
+            })
+            .catch(error => {
+                console.error('Export error:', error);
+                alert('שגיאה בייצוא הקובץ');
+            });
+        }
+
+        function generateCSV(registrations) {
+            const headers = ['שם מלא', 'טלפון', 'אימייל', 'תאריך הרשמה', 'סטטוס'];
+            const rows = registrations.map(reg => [
+                reg.fullName,
+                reg.phone,
+                reg.email,
+                new Date(reg.submittedAt).toLocaleDateString('he-IL'),
+                getStatusText(reg.status)
+            ]);
+            
+            return [headers, ...rows]
+                .map(row => row.map(cell => `"${cell}"`).join(','))
+                .join('\n');
+        }
+
+        function downloadCSV(content, filename) {
+            const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', filename);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html> 

@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - נשימת הלב</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="admin-header-content">
+                <h1><i class="fas fa-cog"></i> Admin Panel - נשימת הלב</h1>
+                <div class="admin-controls">
+                    <a href="admin-dashboard.html" class="btn btn-secondary">
+                        <i class="fas fa-chart-bar"></i> דשבורד
+                    </a>
+                    <button id="previewBtn" class="btn btn-secondary">
+                        <i class="fas fa-eye"></i> תצוגה מקדימה
+                    </button>
+                    <button id="saveBtn" class="btn btn-primary">
+                        <i class="fas fa-save"></i> שמור ועדכן האתר
+                    </button>
+                    <button id="resetAllBtn" class="btn btn-warning">
+                        <i class="fas fa-undo-alt"></i> אפס הכל לברירת מחדל
+                    </button>
+                    <button id="logoutBtn" class="btn btn-danger">
+                        <i class="fas fa-sign-out-alt"></i> התנתק
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Navigation -->
+        <nav class="admin-nav">
+            <ul class="admin-nav-menu">
+                <li><a href="#hero" class="nav-link active" data-section="hero">
+                    <i class="fas fa-home"></i> דף הבית
+                </a></li>
+                <li><a href="#main-colors" class="nav-link" data-section="main-colors">
+                    <i class="fas fa-palette"></i> צבעים ראשיים
+                </a></li>
+                <li><a href="#background-colors" class="nav-link" data-section="background-colors">
+                    <i class="fas fa-image"></i> צבעי רקע
+                </a></li>
+                <li><a href="#logos" class="nav-link" data-section="logos">
+                    <i class="fas fa-image"></i> לוגואים
+                </a></li>
+                <li><a href="#about-photo" class="nav-link" data-section="about-photo">
+                    <i class="fas fa-user-circle"></i> תמונת פרופיל
+                </a></li>
+                <li><a href="#process" class="nav-link" data-section="process">
+                    <i class="fas fa-route"></i> התהליך
+                </a></li>
+                <li><a href="#workshop" class="nav-link" data-section="workshop">
+                    <i class="fas fa-chalkboard-teacher"></i> הסדנה
+                </a></li>
+                <li><a href="#about" class="nav-link" data-section="about">
+                    <i class="fas fa-user"></i> עליי
+                </a></li>
+                <li><a href="#faq" class="nav-link" data-section="faq">
+                    <i class="fas fa-question-circle"></i> שאלות ותשובות
+                </a></li>
+                <li><a href="#testimonials" class="nav-link" data-section="testimonials">
+                    <i class="fas fa-star"></i> המלצות
+                </a></li>
+                <li><a href="#questionnaire" class="nav-link" data-section="questionnaire">
+                    <i class="fas fa-clipboard-list"></i> שאלוני התאמה
+                </a></li>
+                <li><a href="#questionnaire-editor" class="nav-link" data-section="questionnaire-editor">
+                    <i class="fas fa-edit"></i> עריכת שאלוני התאמה
+                </a></li>
+                <li><a href="#social-media" class="nav-link" data-section="social-media">
+                    <i class="fas fa-share-alt"></i> רשתות חברתיות
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Admin Content -->
+        <main class="admin-content">
+            <!-- Hero Section Editor -->
+            <section id="hero" class="admin-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-home"></i> עריכת דף הבית</h2>
+                    <p>ערוך את התוכן של דף הבית והכותרת הראשית</p>
+                </div>
+                
+                <div class="editor-grid">
+                    <div class="editor-card">
+                        <h3>כותרת ראשית</h3>
+                        <textarea id="heroTitle" class="form-control" rows="3">הזמן שלך לחזור לעצמך</textarea>
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>כותרת משנה</h3>
+                        <textarea id="heroSubtitle" class="form-control" rows="3">תהליך רגשי עדין ומדויק לשחרור פחדים, עומס פנימי ורגשות כלואים – דרך נשימה מודעת, ליווי אישי ועבודה עם הלב.</textarea>
+                    </div>
+                    
+                    <div class="editor-card full-width">
+                        <h3>פסקת פתיחה רגשית</h3>
+                        <textarea id="heroEmotionalIntro" class="form-control" rows="6">לפעמים אתה כבר לא יודע מה לא בסדר, אתה פשוט מרגיש שהכול נהיה כבד.
+פחות אנרגיה, פחות שקט, פחות שמחה.
+הראש רץ, הלב סגור, והגוף, כאילו שוכח איך לנשום עמוק.
+אם זה מרגיש לך מוכר, זה לא סתם.
+יש סיבה. ויש דרך אחרת.</textarea>
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>תגית</h3>
+                        <input type="text" id="heroTagline" class="form-control" value="זה לא טיפול, זו חוויה של ריפוי מבפנים, אחת ולתמיד.">
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>כפתור ראשי</h3>
+                        <input type="text" id="primaryBtnText" class="form-control" value="🎯 לבדוק אם זה מתאים לי">
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>כפתור משני</h3>
+                        <input type="text" id="secondaryBtnText" class="form-control" value="🔎 לחץ כאן לבדוק אם זה מתאים לך">
+                    </div>
+                </div>
+            </section>
+
+                    <!-- Main Colors Section -->
+        <section id="main-colors" class="admin-section">
+            <div class="section-header">
+                <h2><i class="fas fa-palette"></i> צבעים ראשיים</h2>
+                <p>שנה את הצבעים הראשיים של האתר (כפתורים, כותרות, קישורים)</p>
+            </div>
+            
+            <div class="editor-grid">
+                <div class="editor-card">
+                    <h3>צבע ראשי</h3>
+                    <div class="color-picker-container">
+                        <input type="color" id="primaryColor" value="#00d4aa" class="color-picker">
+                        <input type="text" id="primaryColorText" value="#00d4aa" class="form-control" placeholder="קוד צבע ראשי">
+                        <p class="help-text">הצבע הראשי של האתר (כפתורים, כותרות, קישורים)</p>
+                    </div>
+                </div>
+                
+                <div class="editor-card">
+                    <h3>צבע משני</h3>
+                    <div class="color-picker-container">
+                        <input type="color" id="secondaryColor" value="#0099cc" class="color-picker">
+                        <input type="text" id="secondaryColorText" value="#0099cc" class="form-control" placeholder="קוד צבע משני">
+                        <p class="help-text">הצבע המשני לגרדיאנטים ורקעים</p>
+                    </div>
+                </div>
+                
+                <div class="editor-card">
+                    <h3>צבע זהב (אקסנט)</h3>
+                    <div class="color-picker-container">
+                        <input type="color" id="accentColor" value="#ffd700" class="color-picker">
+                        <input type="text" id="accentColorText" value="#ffd700" class="form-control" placeholder="קוד צבע אקסנט">
+                        <p class="help-text">צבע אקסנט לפרטים מיוחדים</p>
+                    </div>
+                </div>
+                
+                <div class="editor-card full-width">
+                    <h3>פעולות צבעים ראשיים</h3>
+                    <div class="color-actions">
+                        <button id="resetMainColorsBtn" class="btn btn-secondary">
+                            <i class="fas fa-undo"></i> אפס לצבעים ראשיים ברירת מחדל
+                        </button>
+                        <button id="previewMainColorsBtn" class="btn btn-info">
+                            <i class="fas fa-eye"></i> תצוגה מקדימה
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Background Colors Section -->
+        <section id="background-colors" class="admin-section">
+            <div class="section-header">
+                <h2><i class="fas fa-image"></i> צבעי רקע</h2>
+                <p>שנה את צבעי הרקע של הדף הראשי (גרדיאנט)</p>
+            </div>
+            
+            <div class="editor-grid">
+                <div class="editor-card">
+                    <h3>צבע רקע ראשי</h3>
+                    <div class="color-picker-container">
+                        <input type="color" id="bgPrimaryColor" value="#667eea" class="color-picker">
+                        <input type="text" id="bgPrimaryColorText" value="#667eea" class="form-control" placeholder="קוד צבע רקע ראשי">
+                        <p class="help-text">הצבע הראשון בגרדיאנט הרקע של הדף הראשי</p>
+                    </div>
+                </div>
+                
+                <div class="editor-card">
+                    <h3>צבע רקע משני</h3>
+                    <div class="color-picker-container">
+                        <input type="color" id="bgSecondaryColor" value="#764ba2" class="color-picker">
+                        <input type="text" id="bgSecondaryColorText" value="#764ba2" class="form-control" placeholder="קוד צבע רקע משני">
+                        <p class="help-text">הצבע השני בגרדיאנט הרקע של הדף הראשי</p>
+                    </div>
+                </div>
+                
+                <div class="editor-card">
+                    <h3>צבע רקע שלישי</h3>
+                    <div class="color-picker-container">
+                        <input type="color" id="bgTertiaryColor" value="#f093fb" class="color-picker">
+                        <input type="text" id="bgTertiaryColorText" value="#f093fb" class="form-control" placeholder="קוד צבע רקע שלישי">
+                        <p class="help-text">הצבע השלישי בגרדיאנט הרקע של הדף הראשי</p>
+                    </div>
+                </div>
+                
+                <div class="editor-card full-width">
+                    <h3>פעולות צבעי רקע</h3>
+                    <div class="color-actions">
+                        <button id="resetBgColorsBtn" class="btn btn-secondary">
+                            <i class="fas fa-undo"></i> אפס לצבעי רקע ברירת מחדל
+                        </button>
+                        <button id="previewBgColorsBtn" class="btn btn-info">
+                            <i class="fas fa-eye"></i> תצוגה מקדימה
+                        </button>
+                        <button onclick="testColorFunctionality()" class="btn btn-warning">
+                            <i class="fas fa-bug"></i> בדוק צבעים
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Photo Management Section -->
+        <section id="about-photo" class="admin-section">
+            <div class="section-header">
+                <h2><i class="fas fa-user-circle"></i> ניהול תמונת פרופיל</h2>
+                <p>העלה ושנה את תמונת הפרופיל בעמוד "עליי"</p>
+            </div>
+            
+            <div class="editor-grid">
+                <div class="editor-card">
+                    <h3>תמונת פרופיל</h3>
+                    <div class="photo-upload-container">
+                        <div class="photo-preview" id="aboutPhotoPreview">
+                            <i class="fas fa-user-circle"></i>
+                            <span>אין תמונה</span>
+                        </div>
+                        <input type="file" id="aboutPhotoInput" accept="image/*" style="display: none;">
+                        <button type="button" onclick="document.getElementById('aboutPhotoInput').click(); console.log('Choose photo button clicked');" class="btn btn-primary">
+                            <i class="fas fa-upload"></i> בחר תמונה
+                        </button>
+                        <button type="button" onclick="removeAboutPhoto()" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> הסר תמונה
+                        </button>
+                    </div>
+                    <p class="help-text">העלה תמונת פרופיל אישית לעמוד "עליי"</p>
+                </div>
+                
+                <div class="editor-card">
+                    <h3>פעולות תמונה</h3>
+                    <div class="photo-actions">
+                        <button id="resetAboutPhotoBtn" class="btn btn-secondary">
+                            <i class="fas fa-undo"></i> אפס לברירת מחדל
+                        </button>
+                        <button id="previewAboutPhotoBtn" class="btn btn-info">
+                            <i class="fas fa-eye"></i> תצוגה מקדימה
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logo Management Section -->
+        <section id="logos" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-image"></i> ניהול לוגואים</h2>
+                    <p>העלה וניהול את הלוגואים של האתר</p>
+                </div>
+                
+                <div class="editor-grid">
+                    <div class="editor-card">
+                        <h3>לוגו ראשי (דף הבית)</h3>
+                        <div class="logo-upload-container">
+                            <div class="current-logo">
+                                <img id="mainLogoPreview" src="uploads/logo.png" alt="לוגו נוכחי" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+                                <div class="logo-placeholder-preview" style="display: none;">
+                                    <i class="fas fa-lungs"></i>
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                            </div>
+                            <input type="file" id="mainLogoUpload" accept="image/*" class="form-control">
+                            <p class="help-text">גודל מומלץ: 400x400 פיקסלים, פורמט PNG או JPG</p>
+                        </div>
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>לוגו כותרת (קטן)</h3>
+                        <div class="logo-upload-container">
+                            <div class="current-logo small">
+                                <img id="headerLogoPreview" src="uploads/logo-small.png" alt="לוגו כותרת" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+                                <div class="logo-placeholder-preview small" style="display: none;">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                            </div>
+                            <input type="file" id="headerLogoUpload" accept="image/*" class="form-control">
+                            <p class="help-text">גודל מומלץ: 80x80 פיקסלים, פורמט PNG או JPG</p>
+                        </div>
+                    </div>
+                    
+                    <div class="editor-card full-width">
+                        <h3>פעולות לוגו</h3>
+                        <div class="logo-actions">
+                            <button id="uploadLogosBtn" class="btn btn-primary">
+                                <i class="fas fa-upload"></i> העלה לוגואים
+                            </button>
+                            <button id="resetLogosBtn" class="btn btn-secondary">
+                                <i class="fas fa-undo"></i> אפס ללוגו ברירת מחדל
+                            </button>
+                            <button id="downloadLogosBtn" class="btn btn-secondary">
+                                <i class="fas fa-download"></i> הורד לוגואים נוכחיים
+                            </button>
+                            <button id="refreshSiteBtn" class="btn btn-success">
+                                <i class="fas fa-sync-alt"></i> רענן את האתר
+                            </button>
+                            <button id="refreshPreviewBtn" class="btn btn-info">
+                                <i class="fas fa-eye"></i> רענן תצוגה מקדימה
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Process Overview Editor -->
+            <section id="process" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-route"></i> עריכת התהליך</h2>
+                    <p>ערוך את שלושת שלבי התהליך</p>
+                </div>
+                
+                <div class="editor-grid">
+                    <div class="editor-card">
+                        <h3>שלב 1 - אייקון</h3>
+                        <input type="text" id="process1Icon" class="form-control" value="🌀">
+                    </div>
+                    <div class="editor-card">
+                        <h3>שלב 1 - כותרת</h3>
+                        <input type="text" id="process1Title" class="form-control" value="נושמים">
+                    </div>
+                    <div class="editor-card">
+                        <h3>שלב 1 - תיאור</h3>
+                        <textarea id="process1Description" class="form-control" rows="2">נשימה מעגלית שמשחררת רגשות כלואים דרך הגוף</textarea>
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>שלב 2 - אייקון</h3>
+                        <input type="text" id="process2Icon" class="form-control" value="🧠">
+                    </div>
+                    <div class="editor-card">
+                        <h3>שלב 2 - כותרת</h3>
+                        <input type="text" id="process2Title" class="form-control" value="מבינים">
+                    </div>
+                    <div class="editor-card">
+                        <h3>שלב 2 - תיאור</h3>
+                        <textarea id="process2Description" class="form-control" rows="2">NLP ותודעה כדי לשבור דפוסים שחוזרים שוב ושוב</textarea>
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>שלב 3 - אייקון</h3>
+                        <input type="text" id="process3Icon" class="form-control" value="🤍">
+                    </div>
+                    <div class="editor-card">
+                        <h3>שלב 3 - כותרת</h3>
+                        <input type="text" id="process3Title" class="form-control" value="חוזרים לעצמך">
+                    </div>
+                    <div class="editor-card">
+                        <h3>שלב 3 - תיאור</h3>
+                        <textarea id="process3Description" class="form-control" rows="2">תהליך עדין שמחזיר אותך לחיבור, נשימה ושקט רגשי</textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workshop Section Editor -->
+            <section id="workshop" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chalkboard-teacher"></i> עריכת התהליך</h2>
+                    <p>ערוך את פרטי התהליך והיתרונות</p>
+                </div>
+                
+                <div class="editor-grid">
+                    <div class="editor-card">
+                        <h3>כותרת התהליך</h3>
+                        <input type="text" id="workshopTitle" class="form-control" value="על התהליך">
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>תיאור התהליך</h3>
+                        <textarea id="workshopDescription" class="form-control" rows="3">תהליך ריפוי רגשי עמוק דרך נשימה מודעת</textarea>
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>פירוט נוסף</h3>
+                        <textarea id="workshopDetails" class="form-control" rows="3">אנחנו משתמשים בשילוב של טכניקות נשימה מתקדמות, NLP, ותרפיה רגשית כדי לעזור לך לשחרר רגשות כלואים ולחזור לחיבור עם עצמך.</textarea>
+                    </div>
+                    
+                    <div class="editor-card full-width">
+                        <h3>מה כולל התהליך</h3>
+                        <div id="benefitsList" class="list-editor">
+                            <div class="list-item">
+                                <input type="text" class="form-control" value="נשימה מעגלית מודרכת לשחרור רגשות">
+                                <button class="btn btn-danger btn-sm remove-item"><i class="fas fa-trash"></i></button>
+                            </div>
+                            <div class="list-item">
+                                <input type="text" class="form-control" value="עבודה עם דפוסי חשיבה והתנהגות">
+                                <button class="btn btn-danger btn-sm remove-item"><i class="fas fa-trash"></i></button>
+                            </div>
+                            <div class="list-item">
+                                <input type="text" class="form-control" value="טכניקות NLP לשינוי אמונות מגבילות">
+                                <button class="btn btn-danger btn-sm remove-item"><i class="fas fa-trash"></i></button>
+                            </div>
+                            <div class="list-item">
+                                <input type="text" class="form-control" value="תרגילי מודעות ורגיעה">
+                                <button class="btn btn-danger btn-sm remove-item"><i class="fas fa-trash"></i></button>
+                            </div>
+                            <div class="list-item">
+                                <input type="text" class="form-control" value="ליווי אישי לאורך כל התהליך">
+                                <button class="btn btn-danger btn-sm remove-item"><i class="fas fa-trash"></i></button>
+                            </div>
+                            <div class="list-item">
+                                <input type="text" class="form-control" value="כלים מעשיים לשימוש יומיומי">
+                                <button class="btn btn-danger btn-sm remove-item"><i class="fas fa-trash"></i></button>
+                            </div>
+                            <div class="list-item">
+                                <input type="text" class="form-control" value="תמיכה קבוצתית ומשאבים נוספים">
+                                <button class="btn btn-danger btn-sm remove-item"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        <button class="btn btn-success add-item" data-target="benefitsList">
+                            <i class="fas fa-plus"></i> הוסף יתרון
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Syllabus Section Editor -->
+            <section id="syllabus" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-book"></i> עריכת תוכנית הלימודים</h2>
+                    <p>ערוך את המפגשים ותוכנם</p>
+                </div>
+                
+                <div id="syllabusEditor" class="syllabus-editor">
+                    <div class="syllabus-item-editor">
+                        <div class="syllabus-header-editor">
+                            <input type="text" class="form-control session-title" value="מפגש 1: רגשות">
+                            <input type="text" class="form-control session-date" value="19.11.24">
+                            <button class="btn btn-danger btn-sm remove-session"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div class="session-topics">
+                            <div class="topic-item">
+                                <input type="text" class="form-control" value="מה הן רגשות? איך הן נוצרות?">
+                                <button class="btn btn-danger btn-sm remove-topic"><i class="fas fa-trash"></i></button>
+                            </div>
+                            <div class="topic-item">
+                                <input type="text" class="form-control" value="איך הן נקשרות לטראומות?">
+                                <button class="btn btn-danger btn-sm remove-topic"><i class="fas fa-trash"></i></button>
+                            </div>
+                            <div class="topic-item">
+                                <input type="text" class="form-control" value="מה החשיבות של לתת מקום לרגשות?">
+                                <button class="btn btn-danger btn-sm remove-topic"><i class="fas fa-trash"></i></button>
+                            </div>
+                            <div class="topic-item">
+                                <input type="text" class="form-control" value="איך הרגשות מתבטאות בפיזיות?">
+                                <button class="btn btn-danger btn-sm remove-topic"><i class="fas fa-trash"></i></button>
+                            </div>
+                            <div class="topic-item">
+                                <input type="text" class="form-control" value="איזה סוגי הדחקות רגשיות יש?">
+                                <button class="btn btn-danger btn-sm remove-topic"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        <button class="btn btn-success btn-sm add-topic">
+                            <i class="fas fa-plus"></i> הוסף נושא
+                        </button>
+                    </div>
+                    
+                    <div class="syllabus-item-editor">
+                        <div class="syllabus-header-editor">
+                            <input type="text" class="form-control session-title" value="מפגש 2: טראומות">
+                            <input type="text" class="form-control session-date" value="26.11.24">
+                            <button class="btn btn-danger btn-sm remove-session"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div class="session-topics">
+                            <div class="topic-item">
+                                <input type="text" class="form-control" value="מהן טראומות ואיך הן נוצרות?">
+                                <button class="btn btn-danger btn-sm remove-topic"><i class="fas fa-trash"></i></button>
+                            </div>
+                            <div class="topic-item">
+                                <input type="text" class="form-control" value="איך טראומות משפיעות על הגוף והנפש?">
+                                <button class="btn btn-danger btn-sm remove-topic"><i class="fas fa-trash"></i></button>
+                            </div>
+                            <div class="topic-item">
+                                <input type="text" class="form-control" value="שיטות לשחרור טראומות דרך נשימה">
+                                <button class="btn btn-danger btn-sm remove-topic"><i class="fas fa-trash"></i></button>
+                            </div>
+                            <div class="topic-item">
+                                <input type="text" class="form-control" value="עבודה מעשית על שחרור טראומות">
+                                <button class="btn btn-danger btn-sm remove-topic"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        <button class="btn btn-success btn-sm add-topic">
+                            <i class="fas fa-plus"></i> הוסף נושא
+                        </button>
+                    </div>
+                </div>
+                
+                <button class="btn btn-success add-session">
+                    <i class="fas fa-plus"></i> הוסף מפגש חדש
+                </button>
+            </section>
+
+            <!-- About Section Editor -->
+            <section id="about" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user"></i> עריכת אודות המנחה</h2>
+                    <p>ערוך את המידע על מוטי בלזר</p>
+                </div>
+                
+                <div class="editor-grid">
+                    <div class="editor-card">
+                        <h3>שם המנחה</h3>
+                        <input type="text" id="instructorName" class="form-control" value="מוטי בלזר">
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>כותרת</h3>
+                        <input type="text" id="instructorTitle" class="form-control" value="מייסד &quot;נשימת הלב&quot;">
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>תיאור מקצועי</h3>
+                        <textarea id="instructorDescription" class="form-control" rows="4">מאסטר בריברסינג וברייקי ומומחה לתרפיות מגוונות של נשימה.
+
+מטפל רגשי, ומשלב כלים מעולם ה-NLP והדמיון מודרך.</textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pricing Section Editor -->
+            <section id="pricing" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-tags"></i> עריכת מחירים</h2>
+                    <p>ערוך את מחירי הסדנה</p>
+                </div>
+                
+                <div class="editor-grid">
+                    <div class="editor-card">
+                        <h3>מחיר הרשמה מוקדמת (לחודש)</h3>
+                        <input type="number" id="earlyBirdPrice" class="form-control" value="249">
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>מספר תשלומים</h3>
+                        <input type="number" id="paymentCount" class="form-control" value="10">
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>מחיר רגיל (לחודש)</h3>
+                        <input type="number" id="regularPrice" class="form-control" value="222">
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>תאריך סיום הרשמה מוקדמת</h3>
+                        <input type="date" id="earlyBirdEndDate" class="form-control" value="2024-10-30">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials Section Editor -->
+            <section id="testimonials" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-star"></i> עריכת המלצות</h2>
+                    <p>ערוך את המלצות המשתתפים</p>
+                </div>
+                
+                <div id="testimonialsEditor" class="testimonials-editor">
+                    <div class="testimonial-item-editor">
+                        <div class="testimonial-content-editor">
+                            <textarea class="form-control testimonial-text" rows="3" placeholder="טקסט ההמלצה">הצלחתי להרגיש את עצמי שוב. לא רק להבין, להרגיש. וזה שינה לי את כל החיים מבפנים החוצה.</textarea>
+                            <input type="text" class="form-control testimonial-author" placeholder="שם הממליץ" value="שירה, משתתפת בתהליך">
+                            <button class="btn btn-danger btn-sm remove-testimonial"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-item-editor">
+                        <div class="testimonial-content-editor">
+                            <textarea class="form-control testimonial-text" rows="3" placeholder="טקסט ההמלצה">אחרי שנים של חרדות ודיכאון, התהליך הזה החזיר לי את השמחה והשלווה. אני מרגישה כמו אדם חדש.</textarea>
+                            <input type="text" class="form-control testimonial-author" placeholder="שם הממליץ" value="מיכל, משתתפת בתהליך">
+                            <button class="btn btn-danger btn-sm remove-testimonial"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-item-editor">
+                        <div class="testimonial-content-editor">
+                            <textarea class="form-control testimonial-text" rows="3" placeholder="טקסט ההמלצה">הנשימה שינתה לי את החיים. למדתי איך לשחרר רגשות כלואים ולחזור לחיבור עם עצמי.</textarea>
+                            <input type="text" class="form-control testimonial-author" placeholder="שם הממליץ" value="דוד, משתתף בתהליך">
+                            <button class="btn btn-danger btn-sm remove-testimonial"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-success add-testimonial">
+                    <i class="fas fa-plus"></i> הוסף המלצה
+                </button>
+            </section>
+
+            <!-- Questionnaire Submissions Section -->
+            <section id="questionnaire" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-clipboard-list"></i> שאלוני התאמה</h2>
+                    <p>צפה בתשובות השאלונים שנשלחו</p>
+                </div>
+                
+                <div class="submissions-container">
+                    <div id="submissionsList" class="submissions-list">
+                        <!-- Submissions will be loaded here -->
+                    </div>
+                    
+                    <div class="submissions-actions">
+                        <button id="refreshSubmissionsBtn" class="btn btn-primary">
+                            <i class="fas fa-sync-alt"></i> רענן רשימה
+                        </button>
+                        <button id="exportSubmissionsBtn" class="btn btn-secondary">
+                            <i class="fas fa-download"></i> ייצא ל-CSV
+                        </button>
+                        <button id="clearSubmissionsBtn" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> נקה הכל
+                        </button>
+                    </div>
+                </div>
+                
+
+            </section>
+
+            <!-- Social Media Section Editor -->
+            <section id="social-media" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-share-alt"></i> ניהול רשתות חברתיות</h2>
+                    <p>ערוך את הקישורים לרשתות החברתיות</p>
+                </div>
+                
+                <div class="editor-grid">
+                    <div class="editor-card">
+                        <h3>פייסבוק</h3>
+                        <input type="url" id="facebookUrl" class="form-control" placeholder="https://facebook.com/yourpage" value="">
+                        <p class="help-text">הכנס את הקישור לדף הפייסבוק שלך</p>
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>אינסטגרם</h3>
+                        <input type="url" id="instagramUrl" class="form-control" placeholder="https://instagram.com/yourprofile" value="">
+                        <p class="help-text">הכנס את הקישור לפרופיל האינסטגרם שלך</p>
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>יוטיוב</h3>
+                        <input type="url" id="youtubeUrl" class="form-control" placeholder="https://youtube.com/yourchannel" value="">
+                        <p class="help-text">הכנס את הקישור לערוץ היוטיוב שלך</p>
+                    </div>
+                    
+                    <div class="editor-card">
+                        <h3>וואטסאפ</h3>
+                        <input type="text" id="whatsappNumber" class="form-control" placeholder="972501234567" value="">
+                        <p class="help-text">הכנס את מספר הטלפון עם קוד המדינה (ללא +)</p>
+                    </div>
+                    
+                    <div class="editor-card full-width">
+                        <h3>פעולות רשתות חברתיות</h3>
+                        <div class="social-actions">
+                            <button id="resetSocialMediaBtn" class="btn btn-secondary">
+                                <i class="fas fa-undo"></i> אפס קישורים
+                            </button>
+                            <button id="testSocialMediaBtn" class="btn btn-info">
+                                <i class="fas fa-external-link-alt"></i> בדוק קישורים
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Questionnaire Editor Section -->
+            <section id="questionnaire-editor" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-edit"></i> עריכת שאלוני התאמה</h2>
+                    <p>ערוך את השאלות והטקסטים בשאלון ההתאמה</p>
+                </div>
+                
+                <div class="editor-grid">
+                    <!-- Header Content -->
+                    <div class="editor-card full-width">
+                        <h3>כותרת השאלון</h3>
+                        <input type="text" id="questionnaireTitle" class="form-control" placeholder="כותרת השאלון" value="">
+                        <input type="text" id="questionnaireSubtitle" class="form-control" placeholder="כותרת משנה" value="">
+                        <input type="text" id="questionnaireIntro" class="form-control" placeholder="טקסט מבוא" value="">
+                        <textarea id="questionnaireDescription" class="form-control" rows="3" placeholder="תיאור השאלון"></textarea>
+                        <textarea id="privacyNote" class="form-control" rows="4" placeholder="הערת פרטיות"></textarea>
+                    </div>
+                    
+                    <!-- Question Management -->
+                    <div class="editor-card full-width">
+                        <h3>ניהול שאלות</h3>
+                        <div class="question-management">
+                            <button type="button" onclick="addNewQuestion()" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> הוסף שאלה חדשה
+                            </button>
+                            <button type="button" onclick="reorderQuestions()" class="btn btn-secondary">
+                                <i class="fas fa-sort"></i> סדר מחדש
+                            </button>
+                            <button type="button" onclick="testEditFunctionality()" class="btn btn-warning">
+                                <i class="fas fa-bug"></i> בדוק עריכה
+                            </button>
+                        </div>
+                        
+                        <div id="questionsContainer">
+                            <!-- Questions will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Closing Messages -->
+                    <div class="editor-card full-width">
+                        <h3>הודעות סיום</h3>
+                        <input type="text" id="closingThanks" class="form-control" placeholder="הודעת תודה" value="">
+                        <input type="text" id="closingEncouragement" class="form-control" placeholder="הודעת עידוד" value="">
+                        <input type="text" id="closingFollowup" class="form-control" placeholder="הודעת מעקב" value="">
+                    </div>
+                    
+                    <!-- Actions -->
+                    <div class="editor-card full-width">
+                        <h3>פעולות</h3>
+                        <div class="questionnaire-actions">
+                            <button id="resetQuestionnaireBtn" class="btn btn-secondary">
+                                <i class="fas fa-undo"></i> אפס לברירת מחדל
+                            </button>
+                            <button id="previewQuestionnaireBtn" class="btn btn-info">
+                                <i class="fas fa-eye"></i> תצוגה מקדימה
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ Section Editor -->
+            <section id="faq" class="admin-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-question-circle"></i> עריכת שאלות נפוצות</h2>
+                    <p>ערוך את השאלות והתשובות</p>
+                </div>
+                
+                <div id="faqEditor" class="faq-editor">
+                    <div class="faq-item-editor">
+                        <div class="faq-question-editor">
+                            <input type="text" class="form-control" value="למי זה מתאים?" placeholder="שאלה">
+                            <button class="btn btn-danger btn-sm remove-faq"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div class="faq-answer-editor">
+                            <textarea class="form-control" rows="3" placeholder="תשובה">למי שרוצה לרפא בעיה גופנית, רגשית בעזרת הנשימה
+
+למי שרוצה לפתור משהו נקודתי בחיים שלו (תקיעות, רגש, מערכת יחסים)
+
+למי שרוצה לעבור חוויה בלתי נשכחת לגוף ולנשמה</textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item-editor">
+                        <div class="faq-question-editor">
+                            <input type="text" class="form-control" value="מה קורה אם יש לי שאלות במהלך הסדנה?" placeholder="שאלה">
+                            <button class="btn btn-danger btn-sm remove-faq"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div class="faq-answer-editor">
+                            <textarea class="form-control" rows="2" placeholder="תשובה">בהרשמה לסדנה, מצטרפים לקבוצת ווטסאפ סגורה, שבה אפשר לשאול שאלות ולקבל עליהם תשובה מהירה</textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item-editor">
+                        <div class="faq-question-editor">
+                            <input type="text" class="form-control" value="האם הסדנה הזו היא תחליף לטיפול?" placeholder="שאלה">
+                            <button class="btn btn-danger btn-sm remove-faq"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div class="faq-answer-editor">
+                            <textarea class="form-control" rows="3" placeholder="תשובה">הסדנה הזו לא מחליפה כל טיפול, אתם חווים טיפול רגשי בכל מפגש פרונטלי, אבל הסדנה הזו היא לא תחליף טיפולי, כמובן שיש דברים שדורשים יותר העמקה וטיפול אישי.</textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item-editor">
+                        <div class="faq-question-editor">
+                            <input type="text" class="form-control" value="האם השיטת טיפול בטוחה לכולם?" placeholder="שאלה">
+                            <button class="btn btn-danger btn-sm remove-faq"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div class="faq-answer-editor">
+                            <textarea class="form-control" rows="4" placeholder="תשובה">זה תהליך בטוח, עוצמתי ועדין המשתמש בנשימה מעגלית מונחית המאזנת את אנרגיית הגוף, מנקה ומשחרר טראומות ישנות וסימפטומים מציקים, מזרז תהליכי שיפור והבראה ומביא אנשים לחוות תחושה של אהבה עצמית אמיתית באופן מהיר וקל.</textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-success add-faq">
+                    <i class="fas fa-plus"></i> הוסף שאלה חדשה
+                </button>
+            </section>
+        </main>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>תצוגה מקדימה</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <iframe id="previewFrame" src="index.html"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cropper Modal -->
+    <div id="cropperModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>חתוך את התמונה</h3>
+                <span class="close" onclick="closeCropperModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 1rem; color: #666;">
+                    <p><i class="fas fa-info-circle"></i> התמונה תוצג כעיגול בדף הפרופיל</p>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                        <i class="fas fa-arrows-alt"></i> גרור כדי להזיז | 
+                        <i class="fas fa-expand-arrows-alt"></i> גרור בפינות כדי לשנות גודל
+                    </p>
+                </div>
+                <div class="cropper-container">
+                    <img id="cropperImage" src="" alt="תמונה לחיתוך">
+                </div>
+                <div class="cropper-controls">
+                    <button id="cropBtn" class="btn btn-primary">
+                        <i class="fas fa-crop"></i> חתוך ושמור
+                    </button>
+                    <button id="cancelCropBtn" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> ביטול
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Notification -->
+    <div id="successNotification" class="notification success-notification">
+        <i class="fas fa-check-circle"></i>
+        <span>השינויים נשמרו בהצלחה!</span>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html> 

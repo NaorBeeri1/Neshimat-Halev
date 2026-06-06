@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Social Media Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            direction: rtl;
+        }
+        .test-section {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .social-link {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .social-link:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Social Media Data</h1>
+    
+    <div class="test-section">
+        <h3>Add Test Social Media Data</h3>
+        <button onclick="addTestData()">Add Test Data</button>
+        <button onclick="clearData()">Clear Data</button>
+        <button onclick="showData()">Show Current Data</button>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test Social Media Links</h3>
+        <div class="social-links">
+            <a href="#" class="social-link facebook" id="facebook-link">
+                Facebook
+            </a>
+            <a href="#" class="social-link instagram" id="instagram-link">
+                Instagram
+            </a>
+            <a href="#" class="social-link youtube" id="youtube-link">
+                YouTube
+            </a>
+            <a href="#" class="social-link whatsapp" id="whatsapp-link">
+                WhatsApp
+            </a>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Current Data:</h3>
+        <div id="current-data"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>Link Status:</h3>
+        <div id="link-status"></div>
+    </div>
+
+    <script>
+        function addTestData() {
+            const testData = {
+                facebook: 'https://facebook.com/testpage',
+                instagram: 'https://instagram.com/testpage',
+                youtube: 'https://youtube.com/@testchannel',
+                whatsapp: '972501234567'
+            };
+            localStorage.setItem('socialMedia', JSON.stringify(testData));
+            alert('Test data added!');
+            showData();
+            updateSocialLinks();
+        }
+        
+        function clearData() {
+            localStorage.removeItem('socialMedia');
+            alert('Data cleared!');
+            showData();
+            updateSocialLinks();
+        }
+        
+        function showData() {
+            const socialMedia = JSON.parse(localStorage.getItem('socialMedia') || '{}');
+            document.getElementById('current-data').innerHTML = `
+                <pre>${JSON.stringify(socialMedia, null, 2)}</pre>
+            `;
+        }
+        
+        function updateSocialLinks() {
+            const socialMedia = JSON.parse(localStorage.getItem('socialMedia') || '{}');
+            
+            const facebookLink = document.getElementById('facebook-link');
+            const instagramLink = document.getElementById('instagram-link');
+            const youtubeLink = document.getElementById('youtube-link');
+            const whatsappLink = document.getElementById('whatsapp-link');
+            
+            if (socialMedia.facebook) {
+                facebookLink.href = socialMedia.facebook;
+                facebookLink.style.display = 'flex';
+            } else {
+                facebookLink.style.display = 'none';
+            }
+            
+            if (socialMedia.instagram) {
+                instagramLink.href = socialMedia.instagram;
+                instagramLink.style.display = 'flex';
+            } else {
+                instagramLink.style.display = 'none';
+            }
+            
+            if (socialMedia.youtube) {
+                youtubeLink.href = socialMedia.youtube;
+                youtubeLink.style.display = 'flex';
+            } else {
+                youtubeLink.style.display = 'none';
+            }
+            
+            if (socialMedia.whatsapp) {
+                const whatsappUrl = `https://wa.me/${socialMedia.whatsapp}`;
+                whatsappLink.href = whatsappUrl;
+                whatsappLink.style.display = 'flex';
+            } else {
+                whatsappLink.style.display = 'none';
+            }
+            
+            updateLinkStatus();
+        }
+        
+        function updateLinkStatus() {
+            const facebookLink = document.getElementById('facebook-link');
+            const instagramLink = document.getElementById('instagram-link');
+            const youtubeLink = document.getElementById('youtube-link');
+            const whatsappLink = document.getElementById('whatsapp-link');
+            
+            document.getElementById('link-status').innerHTML = `
+                <p><strong>Facebook:</strong> href="${facebookLink.href}" | display="${facebookLink.style.display}"</p>
+                <p><strong>Instagram:</strong> href="${instagramLink.href}" | display="${instagramLink.style.display}"</p>
+                <p><strong>YouTube:</strong> href="${youtubeLink.href}" | display="${youtubeLink.style.display}"</p>
+                <p><strong>WhatsApp:</strong> href="${whatsappLink.href}" | display="${whatsappLink.style.display}"</p>
+            `;
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            showData();
+            updateSocialLinks();
+        });
+    </script>
+</body>
+</html> 

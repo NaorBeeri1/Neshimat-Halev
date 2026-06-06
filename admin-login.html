@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - נשימת הלב</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #00d4aa 0%, #0099cc 100%);
+            padding: 2rem;
+        }
+        
+        .login-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .login-header {
+            margin-bottom: 2rem;
+        }
+        
+        .login-header h1 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-header p {
+            color: #718096;
+            font-size: 1rem;
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            text-align: right;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #00d4aa;
+            box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
+        }
+        
+        .login-btn {
+            background: linear-gradient(135deg, #00d4aa 0%, #0099cc 100%);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 212, 170, 0.4);
+        }
+        
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .error-message {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .back-link {
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .back-link a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+        
+        .back-link a:hover {
+            opacity: 0.8;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            color: #00d4aa;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h1>נשימת הלב</h1>
+                <p>כניסה למערכת הניהול</p>
+            </div>
+            
+            <div class="error-message" id="errorMessage">
+                שם משתמש או סיסמה שגויים
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">שם משתמש</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">סיסמה</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    התחבר
+                </button>
+            </form>
+            
+            <div class="back-link">
+                <a href="index.html">
+                    <i class="fas fa-arrow-right"></i>
+                    חזרה לאתר
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            const errorMessage = document.getElementById('errorMessage');
+            const loginBtn = document.getElementById('loginBtn');
+            
+            // Check if already logged in
+            if (localStorage.getItem('admin_session')) {
+                window.location.href = 'admin.html';
+                return;
+            }
+            
+            loginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                // Show loading state
+                loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> מתחבר...';
+                loginBtn.disabled = true;
+                
+                try {
+                    // Try server authentication first
+                    const response = await fetch('/api/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ username, password })
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        
+                        // Store token and session
+                        localStorage.setItem('admin_token', data.token);
+                        localStorage.setItem('admin_session', 'true');
+                        localStorage.setItem('admin_username', data.user.username);
+                        
+                        // Redirect to admin panel
+                        window.location.href = 'admin.html';
+                    } else {
+                        throw new Error('Invalid credentials');
+                    }
+                } catch (error) {
+                    console.log('Server not available, using fallback authentication');
+                    
+                    // Fallback to simple authentication
+                    if (username === 'admin' && password === 'neshimatlev2024') {
+                        // Set admin session and token for fallback mode
+                        localStorage.setItem('admin_session', 'true');
+                        localStorage.setItem('admin_username', username);
+                        localStorage.setItem('admin_token', 'fallback-token-' + Date.now());
+                        
+                        // Redirect to admin panel
+                        window.location.href = 'admin.html';
+                    } else {
+                        // Show error
+                        errorMessage.style.display = 'block';
+                        loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> התחבר';
+                        loginBtn.disabled = false;
+                        
+                        // Clear password field
+                        document.getElementById('password').value = '';
+                        document.getElementById('password').focus();
+                    }
+                } finally {
+                    // Reset button state if not redirected
+                    if (!localStorage.getItem('admin_session')) {
+                        loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> התחבר';
+                        loginBtn.disabled = false;
+                    }
+                }
+            });
+            
+            // Hide error message when user starts typing
+            document.getElementById('username').addEventListener('input', function() {
+                errorMessage.style.display = 'none';
+            });
+            
+            document.getElementById('password').addEventListener('input', function() {
+                errorMessage.style.display = 'none';
+            });
+            
+            // Enter key to submit
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !loginBtn.disabled) {
+                    loginForm.dispatchEvent(new Event('submit'));
+                }
+            });
+        });
+    </script>
+</body>
+</html> 
